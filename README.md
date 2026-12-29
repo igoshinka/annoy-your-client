@@ -2,7 +2,8 @@
 
 A free stealth comedy about agency life. Six floors, one client, zero approved revisions.
 
-**Play:** https://igoshinka.github.io/annoy-your-client/
+**Play:** https://igoshinka.github.io/annoy-your-client/  
+**In Telegram:** https://t.me/AnnoyYourClientBot/play
 
 You are Kit, a creative. Brad is the client. Set up a prank while he is away, look busy when he comes back.
 

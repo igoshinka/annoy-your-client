@@ -733,7 +733,7 @@ function eightBoom(){
 function win5(){const r=S.caught,a=AW[r===0?'gold':r===1?'silver':'bronze'];result=`I moved 8 PM to 5 PM in How to Annoy Your Client and won a ${a[0]}. The client had a great call with a vacuum cleaner.`;sfx.done();finish(a[0]+'!',r===0?'“Perfect timing. Wrong time.”':r===1?'“The vacuum deserves a credit.”':'“This could have been an email.”',`Time ${mmss()}. Revisions: ${r}. `+(r?'Stay unseen to win gold.':'Not a single revision.'),canArt(a[1]),true)}
 const TG=()=>window.Telegram?.WebApp?.initData!==undefined&&/tgWebApp/.test(location.hash)?window.Telegram.WebApp:null;
 if(/tgWebApp/.test(location.hash)){const q=document.createElement('script');q.src='https://telegram.org/js/telegram-web-app.js';q.onload=()=>{const t=TG();if(!t)return;t.ready();t.expand();const v=x=>t.isVersionAtLeast(x);if(v('6.1')){t.setHeaderColor('#2B1B3D');t.setBackgroundColor('#2B1B3D')}if(v('7.7'))t.disableVerticalSwipes()};document.head.append(q)}
-const FLOOR_N=['','Kitchen','Print Room','Design','Phone Booth','Boardroom','Terrace'],LINK=window.GAME_LINK||(/\.(github\.io|pages\.dev|netlify\.app)$/.test(location.hostname)?location.origin+location.pathname:'https://claude.ai/artifact/6hiyzhaLrfZT74XhyB8Fty');
+const FLOOR_N=['','Kitchen','Print Room','Design','Phone Booth','Boardroom','Terrace'],LINK='https://igoshinka.github.io/annoy-your-client/',TGAPP='https://t.me/AnnoyYourClientBot/play';
 let mem={};
 const load=()=>{let c={},o={};try{c=JSON.parse(localStorage.getItem('cans'))||{};o=JSON.parse(localStorage.getItem('golds'))||{}}catch{}const m={...mem};for(let i=0;i<=6;i++)m[i]=Math.max(m[i]||0,c[i]||0,o[i]?3:0);return m};
 const save=(i,v)=>{mem=load();mem[i]=Math.max(mem[i]||0,v);try{localStorage.setItem('cans',JSON.stringify(mem))}catch{}};
@@ -761,12 +761,12 @@ async function picture(){
 }
 const CAN={Grand:'#FFC21A',Gold:'#F4B400',Silver:'#B9C3CF',Bronze:'#C9783F'};
 async function share(){
-  const text=result,B=$('copy'),tw=TG();B.disabled=true;let c=null;try{c=await picture()}catch{}B.disabled=false;
-  if(!tw&&touch&&navigator.share){try{const o={text:text+'\n'+LINK};if(c){const f=new File([await new Promise(q=>c.toBlob(q,'image/png'))],'award.png',{type:'image/png'});if(navigator.canShare?.({files:[f]}))o.files=[f]}await navigator.share(o);return}catch(e){if(e.name==='AbortError')return}}
-  let ok=true;try{await navigator.clipboard.writeText(text+'\n'+LINK)}catch{ok=false}
-  $('sm').textContent=ok?`Text copied. ${touch?'Hold':'Right-click'} the picture to save it, then post.`:`Copy this: ${text} ${LINK}`;
+  const text=result,B=$('copy'),tw=TG(),url=tw?TGAPP:LINK;B.disabled=true;let c=null;try{c=await picture()}catch{}B.disabled=false;
+  if(!tw&&touch&&navigator.share){try{const o={text:text+'\n'+url};if(c){const f=new File([await new Promise(q=>c.toBlob(q,'image/png'))],'award.png',{type:'image/png'});if(navigator.canShare?.({files:[f]}))o.files=[f]}await navigator.share(o);return}catch(e){if(e.name==='AbortError')return}}
+  let ok=true;try{await navigator.clipboard.writeText(text+'\n'+url)}catch{ok=false}
+  $('sm').textContent=ok?`Text copied. ${touch?'Hold':'Right-click'} the picture to save it, then post.`:`Copy this: ${text} ${url}`;
   if(c){$('pic').src=c.toDataURL('image/png');$('pic').hidden=false}
-  $('tg').href='https://t.me/share/url?url='+encodeURIComponent(LINK)+'&text='+encodeURIComponent(text);$('li').href='https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(LINK);$('tg').onclick=tw?e=>{e.preventDefault();tw.openTelegramLink($('tg').href)}:null;$('li').onclick=tw?e=>{e.preventDefault();tw.openLink($('li').href)}:null;$('share').hidden=false;$('share').scrollIntoView({block:'nearest'});
+  $('tg').href='https://t.me/share/url?url='+encodeURIComponent(TGAPP)+'&text='+encodeURIComponent(text);$('li').href='https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(LINK);$('tg').onclick=tw?e=>{e.preventDefault();tw.openTelegramLink($('tg').href)}:null;$('li').onclick=tw?e=>{e.preventDefault();tw.openLink($('li').href)}:null;$('share').hidden=false;$('share').scrollIntoView({block:'nearest'});
 }
 function snapPhoto(){try{const c=document.createElement('canvas'),x0=sx(400)*dpr,y0=sy(100)*dpr,w=600*sc*dpr,h=600*sc*dpr;c.width=c.height=480;c.getContext('2d').drawImage(cv,x0,y0,w,h,0,0,480,480);S.photo=c.toDataURL('image/jpeg',.85)}catch{}}
 function win6(){
