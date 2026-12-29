@@ -107,10 +107,10 @@ button:focus-visible{outline:4px solid #2F5BFF;outline-offset:3px}
 .alt{background:#fff;border:4px solid var(--ink);border-radius:99px;min-height:56px;padding:0 24px;font-weight:700;font-size:17px}
 .row{display:flex;gap:12px;flex-wrap:wrap}
 #title{position:fixed;left:clamp(12px,3.4vw,52px);top:clamp(12px,6vh,60px);width:min(46vw,600px);padding:clamp(14px,3.4vh,34px) clamp(16px,2.6vw,38px);border-width:4px;border-radius:28px;display:flex;flex-direction:column;gap:clamp(7px,2vh,18px);align-items:flex-start;font-weight:600}
-@media (max-height:420px) and (orientation:landscape){#title{width:min(66vw,600px);top:10px}#title h1{font-size:28px}#title .big{min-height:46px}#title{gap:6px}#floors{gap:5px}#floors button{min-height:44px;padding:2px 8px;border-radius:11px}#title.back #how{display:none}}
+@media (max-height:420px) and (orientation:landscape){#title{width:min(66vw,600px);top:10px}#title h1{font-size:28px}#title .big{min-height:46px}#title{gap:6px}#floors{gap:5px}#floors button{min-height:44px;padding:2px 8px;border-radius:11px}#title.back #how{display:none}#more button{min-height:42px}}
 @media (orientation:portrait){#title{width:calc(100vw - 24px)}}
 h1{font-weight:800;font-size:clamp(30px,min(5vw,11vh),66px);line-height:.98;letter-spacing:-.02em;text-wrap:balance}
-#title .big{font-size:clamp(17px,1.7vw,21px)}
+#more{gap:8px!important}#more button{min-height:46px;font-size:16px;padding:0 18px}#title .big{font-size:clamp(17px,1.7vw,21px)}
 #floors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}
 #floors button{display:flex;align-items:center;gap:8px;min-height:50px;padding:5px 10px;background:#fff;border:3px solid var(--ink);border-radius:14px;font-weight:700;font-size:clamp(14px,1.15vw,16px);line-height:1.15;text-align:left}
 #floors button svg{width:21px;height:30px;flex:none}
@@ -129,8 +129,27 @@ h1{font-weight:800;font-size:clamp(30px,min(5vw,11vh),66px);line-height:.98;lett
 #card .row .alt,#card .row .big{min-height:50px;padding:0 20px;font-size:17px}
 #card{row-gap:0!important}#art{grid-row:span 2}#btns{grid-column:2}#sm{overflow-wrap:anywhere;user-select:text;-webkit-user-select:text;margin:0!important}
 #made{position:fixed;right:14px;bottom:14px;padding:9px 16px;border-radius:99px;font-size:15px;color:inherit;text-decoration:none}#made:hover{background:#FFF3B0}
-#by{grid-column:1/-1;margin-top:16px;padding-top:12px;border-top:3px dashed #CFC4DB;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:15px}#by p{margin:0;font-size:inherit}#by a{color:#2447C8;text-underline-offset:3px;padding:8px 0}
-#by.star{background:#FFD600;border:4px solid var(--ink);border-radius:20px;padding:12px 16px;gap:10px 16px;justify-content:space-between}#by.star p{flex:1 1 230px;font-size:16px;line-height:1.35}#by.star a{background:var(--ink);color:#fff;text-decoration:none;border-radius:99px;padding:13px 22px;font-weight:800;font-size:17px;text-align:center}
+#by{grid-column:1/-1;margin-top:14px;text-align:center}#by a{display:inline-grid;place-items:center;min-height:46px;padding:0 20px;font-size:16px;color:inherit;text-decoration:none}
+#news{grid-column:1/-1;margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:700}#news button{display:flex;gap:8px;align-items:center;background:#FFF3B0;border:3px solid var(--ink);border-radius:14px;padding:4px 14px 4px 6px;font-weight:700;font-size:15px;text-align:left}#news svg{width:38px!important;height:44px}
+.sheet{position:fixed;inset:0;z-index:4;display:grid;align-items:safe center;justify-items:center;padding:14px;background:rgba(43,27,61,.72);overflow:auto;touch-action:auto}
+.sheet>section{border-width:4px;border-radius:28px;width:min(880px,100%);padding:clamp(18px,3.4vh,32px) clamp(16px,3vw,36px);font-weight:600}
+.sheet h2{font-size:clamp(26px,4vw,42px);line-height:1.05;font-weight:800}.sheet h3{font-size:clamp(21px,2.6vw,27px);font-weight:800;line-height:1.1}.sheet p{font-size:16px;line-height:1.4}.sheet p b{font-weight:800}#aw #awl{margin-top:8px}
+#cans{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:18px 0}
+#cans li{display:grid;gap:3px;justify-items:center;text-align:center;font-size:15px;line-height:1.35;align-content:start}#cans svg{width:64px;height:88px;margin-bottom:4px}#cans b{font-size:18px;font-weight:800}
+#rule{background:#EFEAF5;border-radius:16px;padding:12px 16px}.sheet .foot{align-items:center;margin-top:18px;display:flex;gap:12px;flex-wrap:wrap}
+#obn{margin-left:auto;color:#5B4E6B}#ob p{margin-top:12px;max-width:46em}#ob h2+div{margin-top:0}
+#who,#steps{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:14px;grid-template-columns:repeat(4,minmax(0,1fr))}#steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+#who li,#steps li{display:grid;justify-items:center;align-content:start;text-align:center;gap:2px;font-size:15px;line-height:1.35}#who b,#steps b{font-size:18px;font-weight:800;margin-top:6px}
+#ob canvas{position:static;width:100%;height:auto;display:block;border-radius:18px;background:#EFEAF5}#who canvas{aspect-ratio:1}#steps canvas{aspect-ratio:1.5}
+#keys{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:20px;font-size:16px}#keys span{display:flex;align-items:center;gap:7px}#keys kbd{flex:none;white-space:nowrap;font:inherit;font-weight:800;min-width:36px;height:36px;padding:0 9px;display:grid;place-items:center;border:3px solid var(--ink);border-radius:10px;background:#fff}#keys kbd.y{background:var(--act)}
+@media (max-width:700px) and (orientation:portrait){#who{grid-template-columns:repeat(2,minmax(0,1fr))}#who canvas{aspect-ratio:1.45}#steps{grid-template-columns:minmax(0,1fr);gap:10px}#steps li{grid-template-columns:118px minmax(0,1fr);justify-items:start;text-align:left;column-gap:14px}#steps canvas{grid-row:span 2;aspect-ratio:1.35}#steps b{margin:0;align-self:end}#ob .foot{gap:10px}#ob .foot button{padding:0 20px}}
+@media (max-height:480px) and (orientation:landscape){.sheet{padding:8px}.sheet>section{padding:12px 18px}.sheet h2{font-size:24px}#cans{margin:8px 0;gap:10px}#cans svg{width:38px;height:50px;margin:0}#cans li{font-size:14px}#rule{padding:7px 12px;font-size:14px!important}#who li,#steps li{font-size:13px;line-height:1.25}#who b,#steps b{font-size:15px;margin-top:2px}.sheet .foot button{min-height:44px;font-size:16px}#keys kbd{height:30px;min-width:30px}#keys{font-size:14px}#tro{grid-template-columns:repeat(4,minmax(0,1fr))}#ob p{margin-top:6px;font-size:15px}#who,#steps{margin-top:8px}#who canvas,#steps canvas{aspect-ratio:2.1}#keys{margin-top:10px}.sheet .foot{margin-top:10px!important}}
+#awtop{display:flex;justify-content:space-between;align-items:start;gap:14px}#awtop button{flex:none;min-height:46px;padding:0 18px;font-size:16px}
+#shelf{margin-top:26px}#shelf>div:first-child{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+#tro{list-style:none;padding:0;margin-top:10px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:0;row-gap:16px}
+#tro li{text-align:center;font-size:14px;line-height:1.3}#tro svg{display:block;width:84px;height:100px;margin:0 auto}#tro .w{border-bottom:11px solid #C89F72;box-shadow:0 3px 0 #A98053;padding-top:10px}#tro b{display:block;font-size:15px;font-weight:800;line-height:1.15;margin:12px 7px 4px}#tro span{display:block;margin:0 7px;color:#4C3F5C}
+#tro .locked svg{opacity:.28;filter:grayscale(1) brightness(.35)}
+@media (max-width:700px) and (orientation:portrait){#cans{grid-template-columns:minmax(0,1fr);gap:10px;margin:14px 0}#cans li{grid-template-columns:52px minmax(0,1fr);justify-items:start;text-align:left;column-gap:12px}#cans svg{width:44px;height:58px;grid-row:span 2;margin:0}#tro{grid-template-columns:repeat(2,minmax(0,1fr))}#tro svg{width:78px;height:92px}}
 @media (max-width:480px){#made{font-size:14px;padding:10px 13px}}@media (max-width:375px){#made{font-size:13px;padding:10px}}
 #share{grid-column:1/-1;margin-top:16px;padding-top:14px;border-top:3px dashed #CFC4DB;display:flex;gap:14px;align-items:center}
 #share .row{margin-top:10px}#share a{display:inline-grid;place-items:center;text-decoration:none;color:inherit}
@@ -142,6 +161,7 @@ h1{font-weight:800;font-size:clamp(30px,min(5vw,11vh),66px);line-height:.98;lett
   <p id="tl">Brad pays invoices in 90 days. Today his coffee works the same way.</p>
   <button id="start" class="big" type="button">Start the brief</button>
   <div id="floors" role="group" aria-label="Floors" hidden></div>
+  <div id="more" class="row" hidden><button id="awb" class="alt" type="button">Awards and trophies</button><button id="obb" class="alt" type="button">How to play</button></div>
   <p id="how">Move with A and D or the arrow keys. Act with E.</p>
   <a id="made" class="me box" target="_blank" rel="noopener">Made by Nastya Grabovskaya</a>
 </main>
@@ -150,7 +170,30 @@ h1{font-weight:800;font-size:clamp(30px,min(5vw,11vh),66px);line-height:.98;lett
   <div><h2 id="et"></h2><p id="eq"></p><p id="es"></p></div>
   <div id="btns" class="row"><button id="next2" class="big" type="button" hidden>Next: Print Room</button><button id="again" class="big" type="button">Respawn</button><button id="copy" class="alt" type="button">Share</button><button id="home" class="alt" type="button">All floors</button></div>
   <div id="share" hidden><img id="pic" alt="Picture of your award to share" hidden><div><p id="sm"></p><div class="row"><a id="tg" class="alt" target="_blank" rel="noopener">Telegram</a><a id="li" class="alt" target="_blank" rel="noopener">LinkedIn</a></div></div></div>
-  <div id="by"><p id="bt"></p><a id="ba" class="me" target="_blank" rel="noopener"></a></div>
+  <div id="news" hidden></div>
+  <div id="by" hidden><a class="me alt" target="_blank" rel="noopener">Made by Nastya Grabovskaya</a></div>
+</section></div>
+
+<div id="ob" class="sheet" role="dialog" aria-modal="true" aria-labelledby="obt" hidden><section class="box">
+  <h2 id="obt"></h2>
+  <div id="ob1">
+    <p>He pays in 90 days. He wants the logo bigger. He books calls at 8 PM. In real life you smile and open version seven. Here you finally get even.</p>
+    <ul id="who"><li><canvas></canvas><b>Kit</b><span>That’s you. A creative with a plan.</span></li><li><canvas></canvas><b>Brad</b><span>The client. Always has one small change.</span></li><li><canvas></canvas><b>Dana</b><span>Account manager. Secretly on your side.</span></li><li><canvas></canvas><b>Theo</b><span>Designer. Has heard “make it pop” too often.</span></li></ul>
+  </div>
+  <div id="ob2">
+    <ol id="steps"><li><canvas></canvas><b>Set up a prank</b><span>Brad is in a meeting. Follow the yellow glow.</span></li><li><canvas></canvas><b>Look busy</b><span>He’s coming back! Hide at the nearest desk.</span></li><li><canvas></canvas><b>Enjoy the show</b><span>Brad walks in and finds your surprise.</span></li></ol>
+    <div id="keys"></div>
+    <p id="maptip"><b>Lost Brad?</b> The map shows where he is and which way he’s looking.</p>
+  </div>
+  <div class="foot"><button id="obgo" class="big" type="button">Next</button><button id="obskip" class="alt" type="button">Skip intro</button><span id="obn"></span></div>
+</section></div>
+<div id="aw" class="sheet" role="dialog" aria-modal="true" aria-labelledby="awt" hidden><section class="box">
+  <div id="awtop"><h2 id="awt">The Can Awards</h2><button id="awx" class="alt" type="button">Close</button></div>
+  <p id="awl"></p>
+  <ul id="cans"></ul>
+  <p id="rule"><b>What is a revision?</b> Brad sees you in the middle of a prank. The contract covers three. The fourth one ends the job. In the Kitchen, gold and silver also need the second prank.</p>
+  <div id="shelf"><div><h3>The Trophy Shelf</h3><b id="trn"></b></div><ul id="tro"></ul></div>
+  <div class="foot"><button id="awgo" class="big" type="button">Start the brief</button></div>
 </section></div>
 
 <script>
@@ -633,10 +676,10 @@ function press(to){
 const PROG={machine:'prog',vend:'vp',load:'lp',scale:'sp',shred:'shp',fill:'fp',clock2:'ck2',clock3:'ck3',clock4:'ck4'};
 function pumping(n,dt){
   const k=S.kit;k.mode='hold';k.hold='pump';k.x=lerp(k.x,n.x,.2);k.dir=-1;const a=S.pump;S.pump+=dt*.34;if((a*9|0)!==(S.pump*9|0))beep(150+S.pump*420,.12,'triangle',.09,220+S.pump*520);
-  if(S.pump>1){S.pump=.2;inp.a=0;k.mode='';beep(700,.9,'sawtooth',.05,90);toast('Pffft! Too much air. Pump it again.',2.6)}
+  if(S.pump>1){S.pump=.2;inp.a=0;k.mode='';beep(700,.9,'sawtooth',.05,90);trophy('over');toast('Pffft! Too much air. Pump it again.',2.6)}
 }
 function untie(n,dt){
-  const k=S.kit,i=n.i;k.dir=-1;if(stays(i)){inp.a=0;k.mode='';beep(240,.18,'square',.06,170);say('sayK',pick(['Not this one. Trust me.','No, this one stays.','I like this one.']),1.5);return}
+  const k=S.kit,i=n.i;k.dir=-1;if(stays(i)){inp.a=0;k.mode='';beep(240,.18,'square',.06,170);say('sayK',(trophy('brief'),pick)(['Not this one. Trust me.','No, this one stays.','I like this one.']),1.5);return}
   k.mode='hold';k.hold='knot';k.x=lerp(k.x,n.x,.2);S.tie[i]+=dt/1.35;if(Math.random()<dt*14)sfx.tick();
   if(S.tie[i]>=1){S.tie[i]=1;inp.a=0;k.mode='';sfx.grab();const c=loose();if(c===5){S.ready=true;sfx.done();toast('All loose. Now we need wind. Go look busy!',3.2)}else toast(`${LET[i][0]} is loose. ${5-c} to go.`,1.8)}
 }
@@ -677,7 +720,7 @@ function updPlay(dt){
   const dx=k.x-b.x,d=Math.abs(dx),sees=b.f===k.f&&k.mode!=='sit'&&(Math.sign(dx)===b.dir&&d<SIGHT||d<130);
   if(sees&&!b.noticed){
     b.noticed=true;b.wait=2.1;b.moving=false;b.dir=Math.sign(dx)||b.dir;b.pose='';
-    if(k.carry||k.mode==='hold'){const x=k.carry;S.caught++;if(x==='plug')S.plug=0;k.carry=false;for(const p of['vp','prog','lp','sp','shp','fp','ck2','ck3','ck4'])if(S[p]<1)S[p]=0;if(!S.ready)S.pump=0;b.mood=Math.max(b.mood,.5);S.aggro=Math.min(.6,S.aggro+.12);sfx.bad();sting.hit();if(S.caught>3){say('sayB',"That's out of scope!",2);return lose()}say('sayB',x==='box'?'An empty box? One more round!':S.ch===6?'Hands off my slogan! One more round!':S.ch===5?'Why are you hugging the clock? One more round!':x==='cable'?'Why the long cable? One more round!':x==='plug'?'Are you on a leash? One more round!':x==='bag'?'Is that confetti? One more round!':S.ch===3?(b.f===1?'Is that MY logo? One more round!':'Is it… growing? One more round!'):x==='roll'?'Why the giant paper? One more round!':x?'Is that an invoice? One more round!':'What’s 1000%? One more round!',2.2)}
+    if(k.carry||k.mode==='hold'){const x=k.carry;S.caught++;trophy('change');if(x==='plug')S.plug=0;k.carry=false;for(const p of['vp','prog','lp','sp','shp','fp','ck2','ck3','ck4'])if(S[p]<1)S[p]=0;if(!S.ready)S.pump=0;b.mood=Math.max(b.mood,.5);S.aggro=Math.min(.6,S.aggro+.12);sfx.bad();sting.hit();if(S.caught>3){say('sayB',"That's out of scope!",2);return lose()}say('sayB',x==='box'?'An empty box? One more round!':S.ch===6?'Hands off my slogan! One more round!':S.ch===5?'Why are you hugging the clock? One more round!':x==='cable'?'Why the long cable? One more round!':x==='plug'?'Are you on a leash? One more round!':x==='bag'?'Is that confetti? One more round!':S.ch===3?(b.f===1?'Is that MY logo? One more round!':'Is it… growing? One more round!'):x==='roll'?'Why the giant paper? One more round!':x?'Is that an invoice? One more round!':'What’s 1000%? One more round!',2.2)}
     else say('sayB',pick(LINES.sec),2.2);
     k.mode='stun';k.st=2.3;k.dir=-b.dir;inp.goto=null;
   }
@@ -687,7 +730,7 @@ function updPlay(dt){
   if(!st){b.pose='';if(walk(b,DOOR,250,dt)){b.here=false;S.left=0;S.away=9+Math.random()*4-(S.ch===4?1.5:0)+(S.ch===5?4:0);S.warned=false}return}
   if(!b.sub){if(!walk(b,st.x,sp,dt))return;b.sub=1;b.dir=-1;
     if(st.go==='coffee'&&S.armed)return coffeeBoom();if(st.go==='snack'&&S.vend)return snackBoom();if(st.go==='print'&&S.big)return logoBoom();if(st.go==='pop'&&S.ready)return popBoom();if(st.go==='call'&&S.live)return callBoom();if(st.go==='photo')return photoBoom();
-    if(S.ch===5&&clocks()===2&&S['ck'+b.f]===1){b.wait=1.8;say('sayB',pick(['Is it nearly 8 already?','Time flies in this office.']),1.7)}
+    if(S.ch===5&&clocks()===2&&S['ck'+b.f]===1){b.wait=1.8;say('sayB',(trophy('buyin'),pick)(['Is it nearly 8 already?','Time flies in this office.']),1.7)}
     else if(S.ch===5&&clocks()===1&&S['ck'+b.f]===1){S['ck'+b.f]=0;b.wait=2.2;b.dir=Math.sign(CLK[b.f][1]-b.x);say('sayB','This clock is wrong. I fixed it.',2);sfx.bad();toast('He doubts one clock. Set two and he believes them.',3.2)}
     else if(st.say){b.wait=1.9;say('sayB',pick(LINES[st.say]),1.8)}else{b.pose=st.go==='call'?'phone':'press';b.wait=1.1}
   }else if(st.say){b.sub=0;b.step++;if(Math.random()<.45){b.dir=1;b.wait=.9}}
@@ -737,11 +780,24 @@ function eightBoom(){
   [24,()=>{b.pose='up';b.mood=1;S.aggro=1;S.rage=1;sfx.roar();say('sayB','WHO MOVED THE TIME?!',2.4,1)}],[26.6,()=>vac('Same time tomorrow?',2)],[28.8,win5]].map(([t,f])=>[t+4.4,f])]);
 }
 function win5(){const r=S.caught,a=AW[r===0?'gold':r===1?'silver':'bronze'];result=`I moved 8 PM to 5 PM in How to Annoy Your Client and won a ${a[0]}. The client had a great call with a vacuum cleaner.`;sfx.done();finish(a[0]+'!',r===0?'“Perfect timing. Wrong time.”':r===1?'“The vacuum deserves a credit.”':'“This could have been an email.”',`Time ${mmss()}. Revisions: ${r}. `+(r?'Stay unseen to win gold.':'Not a single revision.'),canArt(a[1]),true)}
-const TG=()=>window.Telegram?.WebApp?.initData!==undefined&&/tgWebApp/.test(location.hash)?window.Telegram.WebApp:null;
-if(/tgWebApp/.test(location.hash)){const q=document.createElement('script');q.src='https://telegram.org/js/telegram-web-app.js';q.onload=()=>{const t=TG();if(!t)return;t.ready();t.expand();const v=x=>t.isVersionAtLeast(x);if(v('6.1')){t.setHeaderColor('#2B1B3D');t.setBackgroundColor('#2B1B3D')}if(v('7.7'))t.disableVerticalSwipes()};document.head.append(q)}
+/* ---------- Telegram and metrics ----------
+   Telegram puts the player's name and id after # in the address. It is removed before any counter loads, so nobody's profile leaves the game. */
+const COUNTER=0, // Yandex Metrica counter number; 0 means nothing is loaded or sent
+  inTg=/tgWebApp/.test(location.hash)||(()=>{try{return !!sessionStorage.getItem('__telegram__initParams')}catch{return false}})();
+let tgw=null,queue=[];const TG=()=>tgw;
+const track=(goal,params)=>{const e=[COUNTER,'reachGoal',goal,params||{}];if(queue)queue.push(e);else if(COUNTER)window.ym(...e)};
+function meter1(){
+  if(!COUNTER||location.hostname!=='igoshinka.github.io'){queue=[];return}
+  window.ym=window.ym||function(){(window.ym.a=window.ym.a||[]).push(arguments)};window.ym.l=+new Date;const q=document.createElement('script');q.async=true;q.src='https://mc.yandex.ru/metrika/tag.js';document.head.append(q);
+  window.ym(COUNTER,'init',{defer:true,clickmap:false,trackLinks:false,webvisor:false,accurateTrackBounce:true});window.ym(COUNTER,'hit',location.origin+location.pathname,{params:{place:inTg?'Telegram':'Browser'}});const w=queue;queue=null;w.forEach(e=>window.ym(...e));
+}
+if(inTg){const q=document.createElement('script'),clean=()=>{try{history.replaceState(null,'',location.pathname)}catch{}meter1()};q.src='https://telegram.org/js/telegram-web-app.js';q.onload=()=>{const t=tgw=window.Telegram?.WebApp||null;if(t){t.ready();t.expand();const v=x=>t.isVersionAtLeast(x);if(v('6.1')){t.setHeaderColor('#2B1B3D');t.setBackgroundColor('#2B1B3D')}if(v('7.7'))t.disableVerticalSwipes()}clean()};q.onerror=clean;document.head.append(q)}else meter1();
+// minutes really spent playing: menus and hidden tabs do not count
+let played=0;const MARKS=[1,3,5,10,15,20,30];
+const playing=dt=>{if(document.hidden||!['play','intro','payoff'].includes(S.phase))return;const a=played;played+=dt;for(const m of MARKS)if(a<m*60&&played>=m*60)track('min_'+m,{minutes_played:m})};
 const FLOOR_N=['','Kitchen','Print Room','Design','Phone Booth','Boardroom','Terrace'],LINK='https://igoshinka.github.io/annoy-your-client/',TGAPP='https://t.me/AnnoyYourClientBot/play',ME='https://t.me/igoshinka';
 let mem={};
-const load=()=>{let c={},o={};try{c=JSON.parse(localStorage.getItem('cans'))||{};o=JSON.parse(localStorage.getItem('golds'))||{}}catch{}const m={...mem};for(let i=0;i<=6;i++)m[i]=Math.max(m[i]||0,c[i]||0,o[i]?3:0);return m};
+const load=()=>{let c={},o={};try{c=JSON.parse(localStorage.getItem('cans'))||{};o=JSON.parse(localStorage.getItem('golds'))||{}}catch{}const m={...mem};for(let i=0;i<=6;i++)m[i]=Math.max(m[i]||0,c[i]||0,o[i]?3:0);m[1]=Math.min(3,m[1]);return m};
 const save=(i,v)=>{mem=load();mem[i]=Math.max(mem[i]||0,v);try{localStorage.setItem('cans',JSON.stringify(mem))}catch{}};
 // a floor opens when the one below is done; slot 0 is the tester's master key
 const isOpen=(i,m)=>i===1||m[0]>0||m[i-1]>0||m[i]>0;
@@ -763,11 +819,11 @@ async function picture(){
   if(S.photo){const p=await img(S.photo);k.save();k.translate(405,430);k.rotate(-.05);k.fillStyle=INK;k.fillRect(-342,-352,684,742);k.fillStyle='#fff';k.fillRect(-334,-344,668,726);k.drawImage(p,-306,-316,612,612);t(['','Coffee day','Print day','Review day','Call day','Late call','Launch day'][S.ch],0,350,38,INK,700,'center');k.restore()}
   const d=document.createElement('div');d.innerHTML=canArt(CAN[award[0].split(' ')[0]]||'#FFC21A');const v=d.firstChild;v.setAttribute('xmlns','http://www.w3.org/2000/svg');v.setAttribute('width',340);v.setAttribute('height',500);
   try{k.drawImage(await img('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(v))),740,330,296,435)}catch{}
-  k.fillStyle=INK;k.fillRect(0,850,1080,230);t(award[0],56,935,68,ACT);t('How to Annoy Your Client',56,1010,46,'#fff');t(`Revisions: ${S.caught}`,1030,935,34,'#fff',700,'right');t('by @igoshinka',1030,1010,34,'#fff',700,'right');return c;
+  k.fillStyle=INK;k.fillRect(0,850,1080,230);t(award[0],56,935,68,ACT);t('How to Annoy Your Client',56,1010,46,'#fff');t(`Revisions: ${S.caught}`,1030,935,34,'#fff',700,'right');return c;
 }
 const CAN={Grand:'#FFC21A',Gold:'#F4B400',Silver:'#B9C3CF',Bronze:'#C9783F'};
 async function share(){
-  const text=result,B=$('copy'),tw=TG(),url=tw?TGAPP:LINK;B.disabled=true;let c=null;try{c=await picture()}catch{}B.disabled=false;
+  track('share',{floor:FLOOR_N[S.ch]});const text=result,B=$('copy'),tw=TG(),url=tw?TGAPP:LINK;B.disabled=true;let c=null;try{c=await picture()}catch{}B.disabled=false;
   if(!tw&&touch&&navigator.share){try{const o={text:text+'\n'+url};if(c){const f=new File([await new Promise(q=>c.toBlob(q,'image/png'))],'award.png',{type:'image/png'});if(navigator.canShare?.({files:[f]}))o.files=[f]}await navigator.share(o);return}catch(e){if(e.name==='AbortError')return}}
   let ok=true;try{await navigator.clipboard.writeText(text+'\n'+url)}catch{ok=false}
   $('sm').textContent=ok?`Text copied. ${touch?'Hold':'Right-click'} the picture to save it, then post.`:`Copy this: ${text} ${url}`;
@@ -793,11 +849,72 @@ const mmss=()=>`${Math.floor(S.time/60)}:${String(Math.floor(S.time%60)).padStar
 function win2(){const r=S.caught,a=AW[r===0?'gold':r===1?'silver':'bronze'];result=`I made the logo 1000% bigger in How to Annoy Your Client and won a ${a[0]}. The client no longer fits in the room.`;sfx.done();finish(a[0]+'!',r===0?'“Finally, visible from space.”':r===1?'“A brave use of paper.”':'“The logo won. Nobody else did.”',`Time ${mmss()}. Revisions: ${r}. `+(r?'Stay unseen to win gold.':'Not a single revision.'),canArt(a[1]),true)}
 function choose(){S.phase='choice';quiet();S.brad.moving=false;finish('Approved!','NET 90 Coffee worked. Brad left to cool off, but he’s still hungry.','Bonus prank: Free Pitch. It’s optional and worth a better award.',canArt('#C9803F'),false,true)}
 function encore(){const k=S.kit;$('end').hidden=true;S.phase='play';scene=[];S.hungry=true;S.days=89;k.carry=false;if(k.mode!=='sit'){k.mode='';k.y=FLOOR}Object.assign(S.brad,{here:false,x:DOOR,pose:'',mood:.6});S.away=12;S.warned=false;$('hud').hidden=false;$('pad').hidden=!touch;toast('Bonus: take an empty box from the pile by the door.',3.6)}
-const AW={gp:['Grand Prix','#FFC21A','“The jury cried. So did Brad.”','Two pranks, zero revisions, one combo.'],gold:['Gold Can','#F4B400','“We wish we had done this.”','For a Grand Prix: set both traps before Brad returns, unseen.'],silver:['Silver Can','#B9C3CF','“Strong idea. Stronger coffee.”','Get caught once at most to win gold.'],bronze:['Bronze Can','#C9803F','“Bold. The client hated it.”','Add the Free Pitch prank for a better award.']};
+const AW={gp:['Grand Prix','#FFC21A','“The jury cried. So did Brad.”','Two pranks, zero revisions, one combo.'],gold:['Gold Can','#F4B400','“We wish we had done this.”','Both pranks, not a single revision.'],silver:['Silver Can','#B9C3CF','“Strong idea. Stronger coffee.”','Stay unseen to win gold.'],bronze:['Bronze Can','#C9803F','“Bold. The client hated it.”','Add the Free Pitch prank for a better award.']};
 const canArt=(c,sad)=>`<svg viewBox="0 0 170 250" role="img" aria-label="${sad?'A crushed can':'Can-shaped award'}" fill="none" stroke="#2B1B3D" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 214H152V242H18Z" fill="#2B1B3D"/><path d="${sad?'M44 120L30 96Q85 78 140 100L122 128L140 158L128 206Q85 218 42 206L34 160Z':'M34 44Q32 34 46 24H124Q138 34 136 44L128 100L136 122V196Q136 210 85 210Q34 210 34 196V96L42 80Z'}" fill="${c}"/>${sad?'<path d="M62 150l16 16M78 150l-16 16M96 150l16 16M112 150l-16 16M70 190q16 -14 32 0"/>':'<ellipse cx="85" cy="25" rx="40" ry="10" fill="#fff"/><path d="M76 24H98"/><path d="M56 112L74 132L64 152" stroke-width="5"/><path d="M84 104l9 19 21 3-15 14 4 21-19-10-19 10 4-21-15-14 21-3Z" fill="#fff" stroke-width="5"/>'}</svg>`;
 let result='',award=null;
-function finish(h,q,s,art,c,ch2){c?sting.win():ch2||sting.lose();$('share').hidden=true;$('home').hidden=!!ch2;{const star=c&&S.ch===6;$('by').hidden=!!ch2;$('by').className=star?'star':'';$('bt').textContent=star?'Is Brad real? Nastya Grabovskaya, the senior creator behind this game, has met a few.':'Made by Nastya Grabovskaya, senior creator.';$('ba').textContent=star?'Ask who the real Brad is':'@igoshinka';$('ba').href=star?ME+'?text='+encodeURIComponent('Hi Nastya! I finished your game. Who is the real Brad?'):ME}if(c){save(S.ch,h.startsWith('Grand')?4:h.startsWith('Gold')?3:h.startsWith('Silver')?2:1);award=[h,q,art]}else award=null;S.phase=ch2?'choice':'end';quiet();$('hud').hidden=true;$('pad').hidden=true;$('et').textContent=h;$('eq').textContent=q;$('es').textContent=s;$('art').innerHTML=art;$('copy').hidden=!c&&!ch2;$('copy').textContent=ch2?'Take the Bronze':'Share';$('again').textContent=ch2?'One more prank':'Respawn';const nx=c&&S.ch<6;$('next2').hidden=!nx;$('next2').textContent=['Next: Print Room','Next: Design','Next: Phone Booth','Next: Boardroom','Next: Terrace'][S.ch-1];$('again').className=nx?'alt':'big';$('end').hidden=false;$(nx?'next2':'again').focus({preventScroll:true})}
-function win(){const r=S.caught,a=AW[!S.snack?'bronze':r===0&&S.combo>1?'gp':r<2?'gold':'silver'],m=`${Math.floor(S.time/60)}:${String(Math.floor(S.time%60)).padStart(2,'0')}`;result=`I won a ${a[0]} in How to Annoy Your Client and survived ${r} ${r===1?'round':'rounds'} of revisions. My client is still waiting for his coffee.`;sfx.done();finish(a[0]+'!',a[2],`Time ${m}. Revisions: ${r}. ${a[3]}`,canArt(a[1]),true)}
+/* ---------- trophies: agency life in fifteen lines ---------- */
+// id: name, what it means, how to get it, drawing on an 80 by 72 field
+const TROPHY={
+  invoice:['Invoice Overdue','Brad’s coffee will be ready in 90 days.','Finish the Kitchen.','<path d="M20 26H54V50Q54 62 37 62Q20 62 20 50Z" fill="#fff"/><path d="M54 32Q68 32 66 42Q64 51 54 49" fill="none"/><path d="M30 17q-5-6 0-11M43 17q-5-6 0-11" fill="none"/><path d="M29 44h16" stroke="#D92B20"/>'],
+  logo:['Make the Logo Bigger','It needed its own lift.','Finish the Print Room.','<path d="M10 14H70V58H10Z" fill="#2F5BFF"/><path d="M25 45V27H37M25 36H34M45 27V45H56" stroke="#fff" fill="none"/><path d="M4 8l6 6M76 8l-6 6M4 64l6-6M76 64l-6-6" fill="none"/>'],
+  pop:['Make It Pop','The mockup took the feedback personally.','Finish Design.','<path d="M40 6L47 22L64 12L60 29L77 34L61 43L68 60L50 54L40 70L31 54L12 60L20 43L4 34L20 29L16 12L33 22Z" fill="#FF5C93"/><path d="M33 32L40 44L48 30" fill="none" stroke="#fff"/>'],
+  offline:['Let’s Take This Offline','The whole building joined the call.','Finish the Phone Booth.','<path d="M16 40Q12 16 40 14Q68 16 64 40L54 42Q54 30 40 30Q26 30 26 42Z" fill="#FF4B3E"/><path d="M22 62Q22 42 40 42Q58 42 58 62Z" fill="#fff"/><circle cx="40" cy="53" r="5" fill="#2B1B3D"/><path d="M40 4V8M58 8l4-4M22 8l-4-4" fill="none"/>'],
+  due:['Due Yesterday','You moved 8 PM to 5 PM.','Finish the Boardroom.','<circle cx="40" cy="38" r="28" fill="#fff"/><path d="M40 20V38L27 46" fill="none" stroke="#D92B20"/><path d="M18 12l-8 8M62 12l8 8" fill="none"/>'],
+  safety:['Brand Safety Issue','Four letters. One happy boss.','Finish the Terrace.','<path d="M40 4L66 13V34Q66 58 40 68Q14 58 14 34V13Z" fill="#19B5C9"/><path d="M27 27l9 9M36 27l-9 9M46 27l9 9M55 27l-9 9M30 50q10-8 20 0" fill="none" stroke="#fff"/>'],
+  round1:['Approved in Round One','A whole floor without a revision.','Finish any floor unseen.','<path d="M12 10H60V66H12Z" fill="#fff"/><path d="M21 22H50M21 32H42" fill="none" stroke="#A99DB8"/><circle cx="54" cy="50" r="17" fill="#00A86B"/><path d="M46 50l6 6l11-12" fill="none" stroke="#fff"/>'],
+  integ:['Integrated Campaign','Two pranks, one kitchen, one big idea.','Give the Kitchen a second prank.','<path d="M8 22H34V12Q42 4 48 12V22H72V40Q62 38 62 46Q62 54 72 52V66H8Z" fill="#8B3DFF"/><path d="M22 44h26" fill="none" stroke="#fff"/>'],
+  change:['Just One Small Change','Brad caught you for the first time.','Let Brad see you at work.','<path d="M14 62L20 44L54 10L68 24L34 58Z" fill="#FFD600"/><path d="M46 18L60 32M14 62L26 58L20 50" fill="none"/><path d="M20 44L34 58" fill="none"/>'],
+  scope:['Out of Scope','Round four was never in the budget.','Ignore the contract.','<path d="M14 6H54L66 18V68H14Z" fill="#fff"/><path d="M25 46Q40 26 55 46" fill="none" stroke="#D92B20"/><path d="M30 52L52 22M30 22L52 52" fill="none" stroke="#D92B20"/>'],
+  v7:['Final_FINAL_v7','You played one floor five times.','Keep replaying the same floor.','<path d="M22 6H68V46H22Z" fill="#CFC4DB"/><path d="M15 14H61V56H15Z" fill="#EDE8F2"/><path d="M8 22H54V66H8Z" fill="#fff"/><path d="M19 38h13l-8 17M38 38l5 17l5-17" fill="none"/>'],
+  over:['Over-Delivered','You gave the mockup too much.','Pump past the yellow zone.','<path d="M10 34H70V66H10Z" fill="#C89F72"/><path d="M10 34L22 20H58L70 34" fill="#E3C39B"/><path d="M40 28V4M29 14L40 4L51 14" fill="none" stroke="#D92B20"/><path d="M34 34V46H46V34" fill="none"/>'],
+  brief:['Off Brief','Right idea, wrong letter.','Reach for a letter that should stay.','<circle cx="36" cy="40" r="26" fill="#fff"/><circle cx="36" cy="40" r="14" fill="#FF4B3E"/><path d="M76 6L60 22M76 6L64 8M76 6L74 18" fill="none"/><path d="M66 58l8 8M74 58l-8 8" fill="none"/>'],
+  buyin:['Client Buy-In','Two clocks agreed, so Brad did too.','Show Brad two clocks that match.','<path d="M4 26L20 18L40 26L60 18L76 26V46L62 50L44 64L34 62L18 50L4 46Z" fill="#FFB08F"/><path d="M40 26L28 38Q34 46 44 38L62 50M44 64L34 54" fill="none"/>'],
+  season:['Award Season','Gold on every floor and a Grand Prix.','Win gold on every floor.','<path d="M22 8H58V30Q58 48 40 48Q22 48 22 30Z" fill="#FFC21A"/><path d="M22 14H10Q10 34 24 34M58 14H70Q70 34 56 34" fill="none"/><path d="M40 48V60M28 66H52" fill="none"/><path d="M40 16l4 8l8 1l-6 6l1 8l-7-4l-7 4l1-8l-6-6l8-1z" fill="#fff" stroke-width="3"/>']};
+const plinth=id=>`<svg viewBox="0 0 80 96" stroke="#2B1B3D" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${TROPHY[id][3]}<path d="M16 76H64V93H16Z" fill="#2B1B3D"/><path d="M32 85H48" stroke="#FFD600"/></svg>`;
+let have={},fresh2=[];try{have=JSON.parse(localStorage.getItem('trophies'))||{}}catch{}
+const keep=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+function trophy(id){if(have[id])return;have[id]=1;fresh2.push(id);keep('trophies',have);track('trophy',{trophy:TROPHY[id][0]})}
+let tries={};try{tries=JSON.parse(localStorage.getItem('tries'))||{}}catch{}
+function tried(ch){tries[ch]=(tries[ch]||0)+1;keep('tries',tries);if(tries[ch]>4)trophy('v7');track('floor_start',{floor:FLOOR_N[ch]})}
+// called once when a floor ends: hands out trophies and shows the new ones on the card
+function judge(h,c){
+  if(c){trophy(['','invoice','logo','pop','offline','due','safety'][S.ch]);if(!S.caught)trophy('round1');if(S.ch===1&&S.snack)trophy('integ');if(h.startsWith('Grand'))trophy('season')}else trophy('scope');
+  track(c?'floor_done':'floor_fail',{floor:FLOOR_N[S.ch],award:c?h.replace('!',''):'none',revisions:Math.min(4,S.caught),seconds:Math.round(S.time)});if(c)track('done_'+S.ch);
+  const n=$('news');n.hidden=!fresh2.length;n.innerHTML=fresh2.length?`<span>${fresh2.length>1?'New trophies':'New trophy'}:</span>`+fresh2.map(id=>`<button type="button">${plinth(id)}${TROPHY[id][0]}</button>`).join(''):'';n.querySelectorAll('button').forEach(b=>b.onclick=()=>awards());fresh2=[];
+}
+let after=null;
+function awards(go){
+  const m=load(),g=[1,2,3,4,5,6].filter(i=>m[i]>2).length;after=go||null;
+  $('awl').textContent=go?'Every floor of the agency is judged. The fewer revisions, the better the can.':`Every floor is judged by its revisions. Your golds: ${g} of 6.`;
+  $('cans').innerHTML=[[3,'Gold','No revisions. Brad never sees a thing.'],[2,'Silver','One revision.'],[1,'Bronze','Two or three revisions.'],[4,'Grand Prix','Gold on all six floors.']].map(([v,n,t])=>`<li>${mini(v)}<b>${n}</b><span>${t}</span></li>`).join('');
+  $('shelf').hidden=!!go;$('awx').hidden=!!go;$('awgo').parentNode.hidden=!go;
+  if(!go){const k=Object.keys(TROPHY),n=k.filter(i=>have[i]).length;$('trn').textContent=`${n} of ${k.length}`;$('tro').innerHTML=k.map(i=>`<li class="${have[i]?'':'locked'}"><div class="w">${plinth(i)}</div><b>${TROPHY[i][0]}</b><span>${have[i]?TROPHY[i][1]:'Locked. '+TROPHY[i][2]}</span></li>`).join('')}
+  $('aw').hidden=false;$('aw').scrollTop=0;$(go?'awgo':'awx').focus({preventScroll:true});track(go?'onboarding_awards':'awards_open');
+}
+// two slides before the first brief: who everybody is and why, then how to play
+let obs=0,obAfter=null;
+function pose(c,w,h,scale,fn){const q=2;c.width=w*q;c.height=h*q;const k=c.getContext('2d'),o=x2;x2=k;k.scale(q,q);k.translate(w/2,h);k.scale(scale,scale);fn();x2=o}
+function portraits(){
+  const B={seed:2,moving:false,ph:0,talk:0,dir:1,x:0,y:0},w=document.querySelectorAll('#who canvas'),st=document.querySelectorAll('#steps canvas'),tall=innerHeight>innerWidth,wide=tall&&innerWidth<=700||innerHeight<=480,hh=innerHeight<=480?100:wide?145:210,sq=hh/210;
+  pose(w[0],210,hh,.84*sq,()=>drawKit({...B,y:98,mode:'film'},1));pose(w[1],210,hh,.78*sq,()=>drawBrad({...B,y:180,mood:.1,pose:''},1));pose(w[2],210,hh,.84*sq,()=>drawDana({...B,y:98},1));pose(w[3],210,hh,.84*sq,()=>drawTheo({...B,y:98},1));
+  const sh=innerHeight<=480?143:wide?222:200;
+  pose(st[0],300,sh,.68*sh/200,()=>{drawKit({...B,x:70,y:58,dir:-1,mode:'hold',hold:'fill'},1);mockMini()});
+  pose(st[1],300,sh,.55*sh/200,()=>{x2.translate(0,-612);drawKit({...B,x:0,y:SEAT,mode:'sit',spot:'desk'},1);deskFront(-815)});
+  pose(st[2],300,sh,.62*sh/200,()=>drawBrad({...B,y:118,mood:1,pose:'up',conf:true},1));
+}
+const mockMini=()=>{P('M-150 40V-150Q-150 -178 -120 -178H-52Q-22 -178 -22 -150V40Z','#2F5BFF',INK,5);txt('FLATT',-86,-66,32,'#fff');C(-86,-20,16,16,ACT,INK,4)};
+function slide(n){
+  obs=n;$('ob1').hidden=n!==0;$('ob2').hidden=n!==1;$('obt').textContent=n?'How to play':'Every agency has a Brad';$('obgo').textContent=n&&!obAfter?'Got it':'Next';$('obskip').hidden=!obAfter;$('obn').textContent=`${n+1} of ${obAfter?3:2}`;$('ob').scrollTop=0;$('obgo').focus({preventScroll:true});
+}
+function intro0(next){
+  obAfter=next||null;const k=(...a)=>a.map(x=>`<kbd class="${x[0]==='*'?'y':''}">${x.replace('*','')}</kbd>`).join('');
+  $('keys').innerHTML=touch?`<span>${k('‹','›')} Move</span><span>${k('*Yellow button')} Act. Hold it for longer jobs</span>`:`<span>${k('A','D')} Move</span><span>${k('*E')} Act. Hold it for longer jobs</span><span>${k('W','S')} Stairs up and down</span>`;
+  $('ob').hidden=false;portraits();slide(0);track(next?'onboarding':'how_to_play');
+}
+const obNext=()=>{if(!obs)return slide(1);$('ob').hidden=true;const f=obAfter;obAfter=null;if(f)f()};
+const shut=()=>{$('aw').hidden=true;const f=after;after=null;if(f){keep('onb',1);f()}};
+function finish(h,q,s,art,c,ch2){c?sting.win():ch2||sting.lose();$('share').hidden=true;$('home').hidden=!!ch2;$('by').hidden=!(c&&S.ch===6);if(!ch2)judge(h,c);if(c){save(S.ch,h.startsWith('Grand')?4:h.startsWith('Gold')?3:h.startsWith('Silver')?2:1);award=[h,q,art]}else award=null;S.phase=ch2?'choice':'end';quiet();$('hud').hidden=true;$('pad').hidden=true;$('et').textContent=h;$('eq').textContent=q;$('es').textContent=s;$('art').innerHTML=art;$('copy').hidden=!c&&!ch2;$('copy').textContent=ch2?'Take the Bronze':'Share';$('again').textContent=ch2?'One more prank':'Respawn';const nx=c&&S.ch<6;$('next2').hidden=!nx;$('next2').textContent=['Next: Print Room','Next: Design','Next: Phone Booth','Next: Boardroom','Next: Terrace'][S.ch-1];$('again').className=nx?'alt':'big';$('end').hidden=false;$(nx?'next2':'again').focus({preventScroll:true})}
+function win(){const r=S.caught,a=AW[!S.snack||r>1?'bronze':r?'silver':'gold'],m=`${Math.floor(S.time/60)}:${String(Math.floor(S.time%60)).padStart(2,'0')}`;result=`I won a ${a[0]} in How to Annoy Your Client and survived ${r} ${r===1?'round':'rounds'} of revisions. My client is still waiting for his coffee.`;sfx.done();finish(a[0]+'!',a[2],`Time ${m}. Revisions: ${r}. ${S.snack?r>1?'Stay unseen to win gold.':a[3]:'Add the Free Pitch prank for a better can.'}`,canArt(a[1]),true)}
 function lose(){S.phase='lose';play([[2,()=>finish('Out of scope','The contract covers three rounds of revisions. That was the fourth.','Hide at the desk before Brad walks in.',canArt('#B9C3CF',1),false)]])}
 
 /* ---------- camera and overlays ---------- */
@@ -1042,14 +1159,14 @@ function tick(n){
   const dt=Math.min(.05,(n-last)/1000);last=n;step(dt);requestAnimationFrame(tick)
 }
 function step(dt){
-  T+=dt;if(scene.length){sceneT+=dt;while(scene.length&&sceneT>=scene[0][0])scene.shift()[1]()}
+  T+=dt;playing(dt);if(scene.length){sceneT+=dt;while(scene.length&&sceneT>=scene[0][0])scene.shift()[1]()}
   if(S.phase==='play')updPlay(dt);if(S.drop>=0)S.drop+=dt*1.6;if(S.fade>0)S.fade-=dt*2.4;sheet(dt);flakes(dt);if(S.stroll&&walk(S.brad,S.stroll,230,dt))S.stroll=null;if(S.rain)for(const q of S.rain)if(q.y<q.to){q.v+=2100*dt;q.y+=q.v*dt;if(q.y>=q.to){q.y=q.to;beep(90+Math.random()*60,.05,'triangle',.05)}}
   if(S.phase==='intro'&&sceneT>7.4&&scene.length)walk(S.brad,DOOR,420,dt);
   music(dt);camera(dt);frame();if(S.phase==='payoff'&&S.ch<6&&S.brad.pose==='up'&&S.brad.mood>=1&&(S.shot=(S.shot||0)+dt)>.7&&!S.snapped){S.snapped=true;snapRage()}drawMap();overlay();const fl=$('hud').hidden,sd=$('sound');if(sd.classList.contains('float')!==fl){sd.classList.toggle('float',fl);fl?document.body.append(sd):$('right').insertBefore(sd,$('map'))}sd.hidden=fl&&!$('end').hidden&&(()=>{const q=$('card').getBoundingClientRect();return q.left<120&&q.bottom>ch-70})();
 }
 
 /* ---------- controls ---------- */
-const wake=()=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}},start=()=>{wake();intro()},start2=()=>{wake();intro2()},start3=()=>{wake();intro3()},start4=()=>{wake();intro4()},start5=()=>{wake();intro5()},start6=()=>{wake();intro6()};
+const wake=()=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch{}},start=()=>{wake();tried(1);intro()},start2=()=>{wake();tried(2);intro2()},start3=()=>{wake();tried(3);intro3()},start4=()=>{wake();tried(4);intro4()},start5=()=>{wake();tried(5);intro5()},start6=()=>{wake();tried(6);intro6()};
 $('again').onclick=()=>S.phase==='choice'?encore():[start,start2,start3,start4,start5,start6][S.ch-1]();$('next2').onclick=()=>[start2,start3,start4,start5,start6][S.ch-1]();$('skip').onclick=()=>[go,go2,go3,go4,go5,go6][S.ch-1]();
 const sound=()=>{$('mute').setAttribute('aria-pressed',!muted);$('tune').setAttribute('aria-pressed',!tuneOff);$('wave').setAttribute('d',muted?'M17 9.5l5 5M22 9.5l-5 5':'M16.5 9q2.6 3 0 6M19.3 6.5q4.8 5.5 0 11');if(M.on){const g=M.on.out.gain;g.cancelScheduledValues(ac.currentTime);g.setTargetAtTime(tuneOff?0:.95,ac.currentTime,.03)}try{localStorage.setItem('sfx',muted?'0':'1');localStorage.setItem('tune',tuneOff?'0':'1')}catch{}};
 $('mute').onclick=()=>{muted=!muted;sound();$('mute').blur()};$('tune').onclick=()=>{tuneOff=!tuneOff;sound();$('tune').blur()};sound();
@@ -1069,15 +1186,15 @@ const tap=(e=>{if(S.phase!=='play'||S.kit.mode==='stun')return;if(S.kit.mode==='
 if(touch)$('how').textContent='Move with the arrows. Tap the yellow button to act.';
 // title screen: a first visit gets one button, a returning player gets Continue and the floors
 const RUN=[0,start,start2,start3,start4,start5,start6];
-const mini=v=>v?`<svg viewBox="0 0 170 220" fill="none" stroke="#2B1B3D" stroke-width="13" stroke-linejoin="round" aria-hidden="true"><path d="M34 34Q32 24 46 14H124Q138 24 136 34L128 90L136 112V190Q136 206 85 206Q34 206 34 190V86L42 70Z" fill="${['','#C9783F','#B9C3CF','#F4B400','#FFC21A'][v]}"/></svg>`:'<svg viewBox="0 0 170 220" fill="none" stroke="currentColor" stroke-width="13" stroke-dasharray="26 20" aria-hidden="true"><path d="M34 34Q32 24 46 14H124Q138 24 136 34V190Q136 206 85 206Q34 206 34 190Z"/></svg>',lock='<svg viewBox="0 0 24 34" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M7 16v-4a5 5 0 0 1 10 0v4"/><rect x="4" y="16" width="16" height="12" rx="3" fill="currentColor"/></svg>';
+const mini=v=>v?`<svg viewBox="0 0 170 220" fill="none" stroke="#2B1B3D" stroke-width="13" stroke-linejoin="round" aria-hidden="true"><path d="M34 34Q32 24 46 14H124Q138 24 136 34L128 90L136 112V190Q136 206 85 206Q34 206 34 190V86L42 70Z" fill="${['','#C9783F','#B9C3CF','#F4B400','#FFC21A'][v]}"/>${v===4?'<path d="M85 100l12 25 27 3-20 19 5 27-24-13-24 13 5-27-20-19 27-3z" fill="#fff" stroke-width="9"/>':''}</svg>`:'<svg viewBox="0 0 170 220" fill="none" stroke="currentColor" stroke-width="13" stroke-dasharray="26 20" aria-hidden="true"><path d="M34 34Q32 24 46 14H124Q138 24 136 34V190Q136 206 85 206Q34 206 34 190Z"/></svg>',lock='<svg viewBox="0 0 24 34" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M7 16v-4a5 5 0 0 1 10 0v4"/><rect x="4" y="16" width="16" height="12" rx="3" fill="currentColor"/></svg>';
 function showTitle(){
   const m=load(),all=[1,2,3,4,5,6],done=all.filter(i=>m[i]>0).length,g=all.filter(i=>m[i]>2).length,next=all.find(i=>!m[i])||0,back=done>0||m[0]>0;
-  $('title').classList.toggle('back',back);$('floors').hidden=!back;$('start').textContent=!done?'Start the brief':next?`Continue: ${FLOOR_N[next]}`:'Play it all again';$('start').onclick=RUN[next||1];
+  $('title').classList.toggle('back',back);$('floors').hidden=!back;$('start').textContent=!done?'Start the brief':next?`Continue: ${FLOOR_N[next]}`:'Play it all again';$('more').hidden=!back;let seen=done>0;try{seen=seen||!!localStorage.getItem('onb')}catch{}$('start').onclick=seen?RUN[next||1]:()=>intro0(()=>awards(()=>RUN[1]()));
   $('tl').textContent=!done?'Brad pays invoices in 90 days. Today his coffee works the same way.':next?`Floors done: ${done} of 6. Golds: ${g}.`:g===6?'Six golds. Finish the Terrace unseen for the Grand Prix.':`Episode 1 done. Golds: ${g} of 6. Get all six for the Grand Prix.`;if(m[6]===4)$('tl').textContent='Grand Prix winner. Brad still asks for changes.';
   $('floors').innerHTML=all.map(i=>{const o=isOpen(i,m),n=['','bronze','silver','gold','Grand Prix'][m[i]];return`<button id="lv${i}" type="button" ${o?'':'disabled'} aria-label="${i}. ${FLOOR_N[i]}${o?n?', '+n:', not done yet':', locked'}">${o?mini(m[i]):lock}<span>${FLOOR_N[i]}</span></button>`}).join('');all.forEach(i=>$('lv'+i).onclick=RUN[i]);
 }
 function home(){quiet();S=fresh();cam.i=0;$('end').hidden=true;$('hud').hidden=true;$('pad').hidden=true;$('skip').hidden=true;$('title').hidden=false;showTitle();$('start').focus({preventScroll:true})}
-$('home').onclick=home;$('made').href=ME;document.querySelectorAll('.me').forEach(a=>a.onclick=e=>{const w=TG();if(w){e.preventDefault();w.openTelegramLink(a.href)}});let taps=0;document.querySelector('h1').onclick=()=>{if(++taps===5){save(0,1);showTitle()}};showTitle();
+$('home').onclick=home;$('awb').onclick=()=>awards();$('obb').onclick=()=>intro0();$('obgo').onclick=()=>{wake();obNext()};$('obskip').onclick=()=>{wake();$('ob').hidden=true;obAfter=null;keep('onb',1);RUN[1]()};$('awx').onclick=$('awgo').onclick=()=>{wake();shut()};addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('aw').hidden)shut();else if(!$('ob').hidden&&!obAfter)$('ob').hidden=true}});document.querySelectorAll('.me').forEach(a=>a.href=ME);document.querySelectorAll('.me').forEach(a=>a.onclick=e=>{track('author_click');const w=TG();if(w){e.preventDefault();w.openTelegramLink(a.href)}});let taps=0;document.querySelector('h1').onclick=()=>{if(++taps===5){save(0,1);showTitle()}};showTitle();
 for(const n of['pointerdown','keydown'])addEventListener(n,()=>{if(!ac||ac.state!=='running')wake()});
 window.__game={bar,band,BPM,mood,M,home,load,dial,get S(){return S},step,inp,press};
 requestAnimationFrame(tick);
