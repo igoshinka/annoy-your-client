@@ -128,6 +128,7 @@ h1{font-weight:800;font-size:clamp(30px,min(5vw,11vh),66px);line-height:.98;lett
 #card .row{margin-top:16px}
 #card .row .alt,#card .row .big{min-height:50px;padding:0 20px;font-size:17px}
 #card{row-gap:0!important}#art{grid-row:span 2}#btns{grid-column:2}#sm{overflow-wrap:anywhere;user-select:text;-webkit-user-select:text;margin:0!important}
+#ask{position:fixed;left:14px;right:14px;bottom:72px;margin:0 auto;width:fit-content;max-width:680px;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}#ask p{flex:1 1 260px;font-size:15px!important;line-height:1.35}#ask button{min-height:44px;padding:0 18px;font-size:15px;border-width:3px}
 #made{position:fixed;right:14px;bottom:14px;padding:9px 16px;border-radius:99px;font-size:15px;color:inherit;text-decoration:none}#made:hover{background:#FFF3B0}
 #by{grid-column:1/-1;margin-top:14px;text-align:center}#by a{display:inline-grid;place-items:center;min-height:46px;padding:0 20px;font-size:16px;color:inherit;text-decoration:none}
 #news{grid-column:1/-1;margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:700}#news button{display:flex;gap:8px;align-items:center;background:#FFF3B0;border:3px solid var(--ink);border-radius:14px;padding:4px 14px 4px 6px;font-weight:700;font-size:15px;text-align:left}#news svg{width:38px!important;height:44px}
@@ -164,6 +165,7 @@ h1{font-weight:800;font-size:clamp(30px,min(5vw,11vh),66px);line-height:.98;lett
   <div id="more" class="row" hidden><button id="awb" class="alt" type="button">Awards and trophies</button><button id="obb" class="alt" type="button">How to play</button></div>
   <p id="how">Move with A and D or the arrow keys. Act with E.</p>
   <a id="made" class="me box" target="_blank" rel="noopener">Made by Nastya Grabovskaya</a>
+  <div id="ask" class="box" hidden><p>Can we count your visit? Yandex Metrica uses cookies to show us which floors people finish.</p><button id="asky" class="alt" type="button">OK</button><button id="askn" class="alt" type="button">No, thanks</button></div>
 </main>
 <div id="end" hidden><section id="card" class="box" aria-live="polite">
   <div id="art"></div>
@@ -782,16 +784,24 @@ function eightBoom(){
 function win5(){const r=S.caught,a=AW[r===0?'gold':r===1?'silver':'bronze'];result=`I moved 8 PM to 5 PM in How to Annoy Your Client and won a ${a[0]}. The client had a great call with a vacuum cleaner.`;sfx.done();finish(a[0]+'!',r===0?'“Perfect timing. Wrong time.”':r===1?'“The vacuum deserves a credit.”':'“This could have been an email.”',`Time ${mmss()}. Revisions: ${r}. `+(r?'Stay unseen to win gold.':'Not a single revision.'),canArt(a[1]),true)}
 /* ---------- Telegram and metrics ----------
    Telegram puts the player's name and id after # in the address. It is removed before any counter loads, so nobody's profile leaves the game. */
-const COUNTER=0, // Yandex Metrica counter number; 0 means nothing is loaded or sent
+const COUNTER=116276086, // Yandex Metrica counter number; 0 means nothing is loaded or sent
   inTg=/tgWebApp/.test(location.hash)||(()=>{try{return !!sessionStorage.getItem('__telegram__initParams')}catch{return false}})();
 let tgw=null,queue=[];const TG=()=>tgw;
 const track=(goal,params)=>{const e=[COUNTER,'reachGoal',goal,params||{}];if(queue)queue.push(e);else if(COUNTER)window.ym(...e)};
 function meter1(){
   if(!COUNTER||location.hostname!=='igoshinka.github.io'){queue=[];return}
-  window.ym=window.ym||function(){(window.ym.a=window.ym.a||[]).push(arguments)};window.ym.l=+new Date;const q=document.createElement('script');q.async=true;q.src='https://mc.yandex.ru/metrika/tag.js';document.head.append(q);
+  // in Europe nothing is loaded until the visitor says OK
+  let ok=null;try{ok=localStorage.getItem('stats')}catch{}
+  if(ok==='no'){queue=[];return}
+  if(EU&&ok!=='yes'){$('ask').hidden=false;$('asky').onclick=()=>{$('ask').hidden=true;try{localStorage.setItem('stats','yes')}catch{}load1()};$('askn').onclick=()=>{$('ask').hidden=true;queue=[];try{localStorage.setItem('stats','no')}catch{}};return}
+  load1();
+}
+const EU=(()=>{try{const z=Intl.DateTimeFormat().resolvedOptions().timeZone||'';return /^(Europe\/|Atlantic\/(Azores|Canary|Faroe|Madeira|Reykjavik)|Asia\/(Nicosia|Famagusta))/.test(z)&&!/Moscow|Kaliningrad|Samara|Volgograd|Saratov|Ulyanovsk|Astrakhan|Kirov|Simferopol|Minsk|Istanbul/.test(z)}catch{return true}})();
+function load1(){
+  window.ym=window.ym||function(){(window.ym.a=window.ym.a||[]).push(arguments)};window.ym.l=+new Date;const q=document.createElement('script');q.async=true;q.src='https://mc.yandex.ru/metrika/tag.js?id='+COUNTER;document.head.append(q);
   window.ym(COUNTER,'init',{defer:true,clickmap:false,trackLinks:false,webvisor:false,accurateTrackBounce:true});window.ym(COUNTER,'hit',location.origin+location.pathname,{params:{place:inTg?'Telegram':'Browser'}});const w=queue;queue=null;w.forEach(e=>window.ym(...e));
 }
-if(inTg){const q=document.createElement('script'),clean=()=>{try{history.replaceState(null,'',location.pathname)}catch{}meter1()};q.src='https://telegram.org/js/telegram-web-app.js';q.onload=()=>{const t=tgw=window.Telegram?.WebApp||null;if(t){t.ready();t.expand();const v=x=>t.isVersionAtLeast(x);if(v('6.1')){t.setHeaderColor('#2B1B3D');t.setBackgroundColor('#2B1B3D')}if(v('7.7'))t.disableVerticalSwipes()}clean()};q.onerror=clean;document.head.append(q)}else meter1();
+if(inTg){const q=document.createElement('script'),clean=()=>{try{history.replaceState(null,'',location.pathname)}catch{}meter1()};q.src='https://telegram.org/js/telegram-web-app.js';q.onload=()=>{const t=tgw=window.Telegram?.WebApp||null;if(t){t.ready();t.expand();const v=x=>t.isVersionAtLeast(x);if(v('6.1')){t.setHeaderColor('#2B1B3D');t.setBackgroundColor('#2B1B3D')}if(v('7.7'))t.disableVerticalSwipes()}clean()};q.onerror=clean;document.head.append(q)}else setTimeout(meter1);
 // minutes really spent playing: menus and hidden tabs do not count
 let played=0;const MARKS=[1,3,5,10,15,20,30];
 const playing=dt=>{if(document.hidden||!['play','intro','payoff'].includes(S.phase))return;const a=played;played+=dt;for(const m of MARKS)if(a<m*60&&played>=m*60)track('min_'+m,{minutes_played:m})};
