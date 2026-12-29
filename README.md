@@ -12,4 +12,4 @@ You are Kit, a creative. Brad is the client. Set up a prank while he is away, lo
 
 Works in any modern browser and as a Telegram Mini App. The whole game is one file, `index.html`.
 
-© 2026 igoshinka. All rights reserved.
+Made by [Nastya Grabovskaya](https://t.me/igoshinka), senior creator. © 2026, all rights reserved.

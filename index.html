@@ -128,6 +128,10 @@ h1{font-weight:800;font-size:clamp(30px,min(5vw,11vh),66px);line-height:.98;lett
 #card .row{margin-top:16px}
 #card .row .alt,#card .row .big{min-height:50px;padding:0 20px;font-size:17px}
 #card{row-gap:0!important}#art{grid-row:span 2}#btns{grid-column:2}#sm{overflow-wrap:anywhere;user-select:text;-webkit-user-select:text;margin:0!important}
+#made{position:fixed;right:14px;bottom:14px;padding:9px 16px;border-radius:99px;font-size:15px;color:inherit;text-decoration:none}#made:hover{background:#FFF3B0}
+#by{grid-column:1/-1;margin-top:16px;padding-top:12px;border-top:3px dashed #CFC4DB;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:15px}#by p{margin:0;font-size:inherit}#by a{color:#2447C8;text-underline-offset:3px;padding:8px 0}
+#by.star{background:#FFD600;border:4px solid var(--ink);border-radius:20px;padding:12px 16px;gap:10px 16px;justify-content:space-between}#by.star p{flex:1 1 230px;font-size:16px;line-height:1.35}#by.star a{background:var(--ink);color:#fff;text-decoration:none;border-radius:99px;padding:13px 22px;font-weight:800;font-size:17px;text-align:center}
+@media (max-width:480px){#made{font-size:14px;padding:10px 13px}}@media (max-width:375px){#made{font-size:13px;padding:10px}}
 #share{grid-column:1/-1;margin-top:16px;padding-top:14px;border-top:3px dashed #CFC4DB;display:flex;gap:14px;align-items:center}
 #share .row{margin-top:10px}#share a{display:inline-grid;place-items:center;text-decoration:none;color:inherit}
 #pic{width:118px;flex:none;border:3px solid var(--ink);border-radius:12px;-webkit-touch-callout:default;user-select:auto;-webkit-user-select:auto;touch-action:auto}
@@ -139,12 +143,14 @@ h1{font-weight:800;font-size:clamp(30px,min(5vw,11vh),66px);line-height:.98;lett
   <button id="start" class="big" type="button">Start the brief</button>
   <div id="floors" role="group" aria-label="Floors" hidden></div>
   <p id="how">Move with A and D or the arrow keys. Act with E.</p>
+  <a id="made" class="me box" target="_blank" rel="noopener">Made by Nastya Grabovskaya</a>
 </main>
 <div id="end" hidden><section id="card" class="box" aria-live="polite">
   <div id="art"></div>
   <div><h2 id="et"></h2><p id="eq"></p><p id="es"></p></div>
   <div id="btns" class="row"><button id="next2" class="big" type="button" hidden>Next: Print Room</button><button id="again" class="big" type="button">Respawn</button><button id="copy" class="alt" type="button">Share</button><button id="home" class="alt" type="button">All floors</button></div>
   <div id="share" hidden><img id="pic" alt="Picture of your award to share" hidden><div><p id="sm"></p><div class="row"><a id="tg" class="alt" target="_blank" rel="noopener">Telegram</a><a id="li" class="alt" target="_blank" rel="noopener">LinkedIn</a></div></div></div>
+  <div id="by"><p id="bt"></p><a id="ba" class="me" target="_blank" rel="noopener"></a></div>
 </section></div>
 
 <script>
@@ -733,7 +739,7 @@ function eightBoom(){
 function win5(){const r=S.caught,a=AW[r===0?'gold':r===1?'silver':'bronze'];result=`I moved 8 PM to 5 PM in How to Annoy Your Client and won a ${a[0]}. The client had a great call with a vacuum cleaner.`;sfx.done();finish(a[0]+'!',r===0?'“Perfect timing. Wrong time.”':r===1?'“The vacuum deserves a credit.”':'“This could have been an email.”',`Time ${mmss()}. Revisions: ${r}. `+(r?'Stay unseen to win gold.':'Not a single revision.'),canArt(a[1]),true)}
 const TG=()=>window.Telegram?.WebApp?.initData!==undefined&&/tgWebApp/.test(location.hash)?window.Telegram.WebApp:null;
 if(/tgWebApp/.test(location.hash)){const q=document.createElement('script');q.src='https://telegram.org/js/telegram-web-app.js';q.onload=()=>{const t=TG();if(!t)return;t.ready();t.expand();const v=x=>t.isVersionAtLeast(x);if(v('6.1')){t.setHeaderColor('#2B1B3D');t.setBackgroundColor('#2B1B3D')}if(v('7.7'))t.disableVerticalSwipes()};document.head.append(q)}
-const FLOOR_N=['','Kitchen','Print Room','Design','Phone Booth','Boardroom','Terrace'],LINK='https://igoshinka.github.io/annoy-your-client/',TGAPP='https://t.me/AnnoyYourClientBot/play';
+const FLOOR_N=['','Kitchen','Print Room','Design','Phone Booth','Boardroom','Terrace'],LINK='https://igoshinka.github.io/annoy-your-client/',TGAPP='https://t.me/AnnoyYourClientBot/play',ME='https://t.me/igoshinka';
 let mem={};
 const load=()=>{let c={},o={};try{c=JSON.parse(localStorage.getItem('cans'))||{};o=JSON.parse(localStorage.getItem('golds'))||{}}catch{}const m={...mem};for(let i=0;i<=6;i++)m[i]=Math.max(m[i]||0,c[i]||0,o[i]?3:0);return m};
 const save=(i,v)=>{mem=load();mem[i]=Math.max(mem[i]||0,v);try{localStorage.setItem('cans',JSON.stringify(mem))}catch{}};
@@ -757,7 +763,7 @@ async function picture(){
   if(S.photo){const p=await img(S.photo);k.save();k.translate(405,430);k.rotate(-.05);k.fillStyle=INK;k.fillRect(-342,-352,684,742);k.fillStyle='#fff';k.fillRect(-334,-344,668,726);k.drawImage(p,-306,-316,612,612);t(['','Coffee day','Print day','Review day','Call day','Late call','Launch day'][S.ch],0,350,38,INK,700,'center');k.restore()}
   const d=document.createElement('div');d.innerHTML=canArt(CAN[award[0].split(' ')[0]]||'#FFC21A');const v=d.firstChild;v.setAttribute('xmlns','http://www.w3.org/2000/svg');v.setAttribute('width',340);v.setAttribute('height',500);
   try{k.drawImage(await img('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(v))),740,330,296,435)}catch{}
-  k.fillStyle=INK;k.fillRect(0,850,1080,230);t(award[0],56,935,68,ACT);t('How to Annoy Your Client',56,1010,46,'#fff');t(`Revisions: ${S.caught}`,1030,935,34,'#fff',700,'right');return c;
+  k.fillStyle=INK;k.fillRect(0,850,1080,230);t(award[0],56,935,68,ACT);t('How to Annoy Your Client',56,1010,46,'#fff');t(`Revisions: ${S.caught}`,1030,935,34,'#fff',700,'right');t('by @igoshinka',1030,1010,34,'#fff',700,'right');return c;
 }
 const CAN={Grand:'#FFC21A',Gold:'#F4B400',Silver:'#B9C3CF',Bronze:'#C9783F'};
 async function share(){
@@ -790,7 +796,7 @@ function encore(){const k=S.kit;$('end').hidden=true;S.phase='play';scene=[];S.h
 const AW={gp:['Grand Prix','#FFC21A','“The jury cried. So did Brad.”','Two pranks, zero revisions, one combo.'],gold:['Gold Can','#F4B400','“We wish we had done this.”','For a Grand Prix: set both traps before Brad returns, unseen.'],silver:['Silver Can','#B9C3CF','“Strong idea. Stronger coffee.”','Get caught once at most to win gold.'],bronze:['Bronze Can','#C9803F','“Bold. The client hated it.”','Add the Free Pitch prank for a better award.']};
 const canArt=(c,sad)=>`<svg viewBox="0 0 170 250" role="img" aria-label="${sad?'A crushed can':'Can-shaped award'}" fill="none" stroke="#2B1B3D" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"><path d="M18 214H152V242H18Z" fill="#2B1B3D"/><path d="${sad?'M44 120L30 96Q85 78 140 100L122 128L140 158L128 206Q85 218 42 206L34 160Z':'M34 44Q32 34 46 24H124Q138 34 136 44L128 100L136 122V196Q136 210 85 210Q34 210 34 196V96L42 80Z'}" fill="${c}"/>${sad?'<path d="M62 150l16 16M78 150l-16 16M96 150l16 16M112 150l-16 16M70 190q16 -14 32 0"/>':'<ellipse cx="85" cy="25" rx="40" ry="10" fill="#fff"/><path d="M76 24H98"/><path d="M56 112L74 132L64 152" stroke-width="5"/><path d="M84 104l9 19 21 3-15 14 4 21-19-10-19 10 4-21-15-14 21-3Z" fill="#fff" stroke-width="5"/>'}</svg>`;
 let result='',award=null;
-function finish(h,q,s,art,c,ch2){c?sting.win():ch2||sting.lose();$('share').hidden=true;$('home').hidden=!!ch2;if(c){save(S.ch,h.startsWith('Grand')?4:h.startsWith('Gold')?3:h.startsWith('Silver')?2:1);award=[h,q,art]}else award=null;S.phase=ch2?'choice':'end';quiet();$('hud').hidden=true;$('pad').hidden=true;$('et').textContent=h;$('eq').textContent=q;$('es').textContent=s;$('art').innerHTML=art;$('copy').hidden=!c&&!ch2;$('copy').textContent=ch2?'Take the Bronze':'Share';$('again').textContent=ch2?'One more prank':'Respawn';const nx=c&&S.ch<6;$('next2').hidden=!nx;$('next2').textContent=['Next: Print Room','Next: Design','Next: Phone Booth','Next: Boardroom','Next: Terrace'][S.ch-1];$('again').className=nx?'alt':'big';$('end').hidden=false;$(nx?'next2':'again').focus({preventScroll:true})}
+function finish(h,q,s,art,c,ch2){c?sting.win():ch2||sting.lose();$('share').hidden=true;$('home').hidden=!!ch2;{const star=c&&S.ch===6;$('by').hidden=!!ch2;$('by').className=star?'star':'';$('bt').textContent=star?'Is Brad real? Nastya Grabovskaya, the senior creator behind this game, has met a few.':'Made by Nastya Grabovskaya, senior creator.';$('ba').textContent=star?'Ask who the real Brad is':'@igoshinka';$('ba').href=star?ME+'?text='+encodeURIComponent('Hi Nastya! I finished your game. Who is the real Brad?'):ME}if(c){save(S.ch,h.startsWith('Grand')?4:h.startsWith('Gold')?3:h.startsWith('Silver')?2:1);award=[h,q,art]}else award=null;S.phase=ch2?'choice':'end';quiet();$('hud').hidden=true;$('pad').hidden=true;$('et').textContent=h;$('eq').textContent=q;$('es').textContent=s;$('art').innerHTML=art;$('copy').hidden=!c&&!ch2;$('copy').textContent=ch2?'Take the Bronze':'Share';$('again').textContent=ch2?'One more prank':'Respawn';const nx=c&&S.ch<6;$('next2').hidden=!nx;$('next2').textContent=['Next: Print Room','Next: Design','Next: Phone Booth','Next: Boardroom','Next: Terrace'][S.ch-1];$('again').className=nx?'alt':'big';$('end').hidden=false;$(nx?'next2':'again').focus({preventScroll:true})}
 function win(){const r=S.caught,a=AW[!S.snack?'bronze':r===0&&S.combo>1?'gp':r<2?'gold':'silver'],m=`${Math.floor(S.time/60)}:${String(Math.floor(S.time%60)).padStart(2,'0')}`;result=`I won a ${a[0]} in How to Annoy Your Client and survived ${r} ${r===1?'round':'rounds'} of revisions. My client is still waiting for his coffee.`;sfx.done();finish(a[0]+'!',a[2],`Time ${m}. Revisions: ${r}. ${a[3]}`,canArt(a[1]),true)}
 function lose(){S.phase='lose';play([[2,()=>finish('Out of scope','The contract covers three rounds of revisions. That was the fourth.','Hide at the desk before Brad walks in.',canArt('#B9C3CF',1),false)]])}
 
@@ -1039,7 +1045,7 @@ function step(dt){
   T+=dt;if(scene.length){sceneT+=dt;while(scene.length&&sceneT>=scene[0][0])scene.shift()[1]()}
   if(S.phase==='play')updPlay(dt);if(S.drop>=0)S.drop+=dt*1.6;if(S.fade>0)S.fade-=dt*2.4;sheet(dt);flakes(dt);if(S.stroll&&walk(S.brad,S.stroll,230,dt))S.stroll=null;if(S.rain)for(const q of S.rain)if(q.y<q.to){q.v+=2100*dt;q.y+=q.v*dt;if(q.y>=q.to){q.y=q.to;beep(90+Math.random()*60,.05,'triangle',.05)}}
   if(S.phase==='intro'&&sceneT>7.4&&scene.length)walk(S.brad,DOOR,420,dt);
-  music(dt);camera(dt);frame();if(S.phase==='payoff'&&S.ch<6&&S.brad.pose==='up'&&S.brad.mood>=1&&(S.shot=(S.shot||0)+dt)>.7&&!S.snapped){S.snapped=true;snapRage()}drawMap();overlay();const fl=$('hud').hidden,sd=$('sound');if(sd.classList.contains('float')!==fl){sd.classList.toggle('float',fl);fl?document.body.append(sd):$('right').insertBefore(sd,$('map'))}sd.hidden=fl&&!$('end').hidden&&!$('share').hidden;
+  music(dt);camera(dt);frame();if(S.phase==='payoff'&&S.ch<6&&S.brad.pose==='up'&&S.brad.mood>=1&&(S.shot=(S.shot||0)+dt)>.7&&!S.snapped){S.snapped=true;snapRage()}drawMap();overlay();const fl=$('hud').hidden,sd=$('sound');if(sd.classList.contains('float')!==fl){sd.classList.toggle('float',fl);fl?document.body.append(sd):$('right').insertBefore(sd,$('map'))}sd.hidden=fl&&!$('end').hidden&&(()=>{const q=$('card').getBoundingClientRect();return q.left<120&&q.bottom>ch-70})();
 }
 
 /* ---------- controls ---------- */
@@ -1071,7 +1077,7 @@ function showTitle(){
   $('floors').innerHTML=all.map(i=>{const o=isOpen(i,m),n=['','bronze','silver','gold','Grand Prix'][m[i]];return`<button id="lv${i}" type="button" ${o?'':'disabled'} aria-label="${i}. ${FLOOR_N[i]}${o?n?', '+n:', not done yet':', locked'}">${o?mini(m[i]):lock}<span>${FLOOR_N[i]}</span></button>`}).join('');all.forEach(i=>$('lv'+i).onclick=RUN[i]);
 }
 function home(){quiet();S=fresh();cam.i=0;$('end').hidden=true;$('hud').hidden=true;$('pad').hidden=true;$('skip').hidden=true;$('title').hidden=false;showTitle();$('start').focus({preventScroll:true})}
-$('home').onclick=home;let taps=0;document.querySelector('h1').onclick=()=>{if(++taps===5){save(0,1);showTitle()}};showTitle();
+$('home').onclick=home;$('made').href=ME;document.querySelectorAll('.me').forEach(a=>a.onclick=e=>{const w=TG();if(w){e.preventDefault();w.openTelegramLink(a.href)}});let taps=0;document.querySelector('h1').onclick=()=>{if(++taps===5){save(0,1);showTitle()}};showTitle();
 for(const n of['pointerdown','keydown'])addEventListener(n,()=>{if(!ac||ac.state!=='running')wake()});
 window.__game={bar,band,BPM,mood,M,home,load,dial,get S(){return S},step,inp,press};
 requestAnimationFrame(tick);
