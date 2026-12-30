@@ -608,7 +608,9 @@ function go6(){
   $('skip').hidden=true;$('hud').hidden=false;$('pad').hidden=!touch;toast('Loosen five balloon knots. Leave the letters you like.',4);
 }
 const dial=()=>[0,1,2,1][(S.dt/.55|0)%4];
-const base=()=>[0,0,0,1,2,2,5][S.ch],floors=()=>[0,2,2,2,2,3,1][S.ch],first=()=>base()+(S.ch>1&&S.ch<5?S.visits%2:0),clocks=()=>[2,3,4].filter(f=>S['ck'+f]===1).length;
+const base=()=>[0,0,0,1,2,2,5][S.ch],floors=()=>[0,2,2,2,2,3,1][S.ch],// a finished prank is bait: Brad drops his rounds and goes straight to it
+trap=()=>S.ch===2&&S.big?{f:1,x:SCALE+20,go:'print'}:S.ch===3&&S.ready?{f:2,x:POKE,go:'pop'}:S.ch===4&&S.live?{f:3,x:CALL,go:'call'}:S.ch===5&&S.ready?{f:4,x:MEET,go:'meet'}:S.ch===6&&S.ready?{f:5,x:640,go:'photo'}:null,
+soon=()=>3.5+(S.visits?Math.max(0,2.4-S.left):0),first=()=>trap()?.f??base()+(S.ch>1&&S.ch<5?S.visits%2:0),clocks=()=>[2,3,4].filter(f=>S['ck'+f]===1).length;
 function go(){
   quiet();S.phase='play';scene=[];S.dana=null;S.kit.mode='sit';Object.assign(S.brad,{x:DOOR,here:false,talk:0,mood:0,pose:''});S.away=15;S.warned=false;S.kit.spot='desk';
   $('skip').hidden=true;$('hud').hidden=false;$('pad').hidden=!touch;toast("He's gone! Grab the invoice from the board.",3.4);
@@ -691,7 +693,7 @@ function hold(n,dt){
   const k=S.kit,p=PROG[n.id];k.mode='hold';k.hold=n.id;k.x=lerp(k.x,n.x,.2);k.dir=-1;S[p]+=dt/(S.ch===5?2.8:S.ch>1?2:2.6);if(Math.random()<dt*14)sfx.tick();if(S[p]<1)return;
   k.carry=false;k.mode='';sfx.done();
   if(n.id==='vend'){S.vend=true;toast(S.armed?'Two traps live. Scope creep ×2!':'Free Pitch is live. Look busy!',3)}
-  else if(n.id.startsWith('clock')){S[p]=1;const c=clocks();if(c===3){S.ready=true;if(!S.brad.here&&!(S.ride>0)){S.away=Math.min(S.away,2.6);S.warned=true}toast('Every clock says 8 PM. Here he comes!',2.6)}else toast(c===1?'1 of 3 set. Set another one before Brad sees this!':'2 of 3 set. Now Brad believes them. One to go!',3)}
+  else if(n.id.startsWith('clock')){S[p]=1;const c=clocks();if(c===3){S.ready=true;if(!S.brad.here&&!(S.ride>0)){S.away=Math.min(S.away,soon());S.warned=true}toast('Every clock says 8 PM. Here he comes!',2.6)}else toast(c===1?'1 of 3 set. Set another one before Brad sees this!':'2 of 3 set. Now Brad believes them. One to go!',3)}
   else if(n.id==='shred'){S.shp=0;k.carry='bag';toast('Logo shredded. Hide the confetti behind the mockup upstairs.',3.2)}
   else if(n.id==='fill'){S.filled=true;toast('Confetti is in. Now pump up the mockup.',3)}
   else if(n.id==='load'){S.paper=true;toast('Paper loaded. Now set the scale on the screen.',3)}
@@ -706,6 +708,7 @@ function visit(){const wall={f:0,x:1530,say:'wall'},view={f:0,x:975,say:'view'};
   else if(S.ch===3){const pr={f:1,x:SCALE+20,say:'bits'},de={f:2,x:POKE,go:'pop'};S.route=S.visits%2?[de,pr]:[pr,de]}
   else if(S.ch===2){const kit={f:0,x:MACHINE+22,say:'days'},pr={f:1,x:SCALE+20,go:'print'};S.route=S.visits%2?[pr,kit]:[kit,pr]}
   else S.route=S.hungry?[...(Math.random()<.5?[wall]:[]),{f:0,x:VEND,go:'snack'}]:[Math.random()<.4?wall:view,{f:0,x:MACHINE+22,go:'coffee'}];
+  if(trap())S.route=[trap()];
   Object.assign(S.brad,{f:S.route[0].f,here:true,x:DOOR,step:0,wait:.5,noticed:false,sub:0,mood:S.hungry?.6:S.ch>1?.3:S.aggro*.4,pose:'',dir:-1});S.visits++;if(S.brad.f===S.kit.f)ding()}
 const ding=()=>{beep(988,.18,'sine',.09);beep(784,.3,'sine',.09,0,.16)},NAME=['kitchen','print room','design studio','lounge','boardroom','terrace'];
 function updPlay(dt){
@@ -718,7 +721,7 @@ function updPlay(dt){
     else if(v){inp.goto=null;k.dir=v;k.x=clamp(k.x+v*350*dt,70,W-110);k.ph+=dt*350/24;k.moving=true}else k.moving=false;
   }else k.moving=false;
   if(S.ride>0){S.ride-=dt;if(S.ride<=0){if(S.ch===5&&S.ready)return eightBoom();b.f=S.route[b.step].f;b.here=true;b.x=DOOR;b.dir=-1;b.wait=.5;b.noticed=false;if(b.f===k.f)ding()}return}
-  if(!b.here){S.away-=dt;S.left+=dt;if(S.away<3&&!S.warned){S.warned=true;const to=first();toast(S.ch>1?(to===k.f?`Brad’s coming to the ${NAME[to]}. Look busy!`:`Brad’s going to the ${NAME[to]} first.`):S.hungry?"He's back and hungry. Look busy!":"He's coming back. Look busy!",2.6)}if(S.away<=0)visit();return}
+  const tr=trap();if(!b.here){S.away-=dt;S.left+=dt;if(tr)S.away=Math.min(S.away,k.mode==='sit'?soon():8);if(S.away<3&&!S.warned){S.warned=true;const to=first();toast(S.ch>1?(to===k.f?`Brad’s coming to the ${NAME[to]}. Look busy!`:`Brad’s going to the ${NAME[to]}${tr?'':' first'}.`):S.hungry?"He's back and hungry. Look busy!":"He's coming back. Look busy!",2.6)}if(S.away<=0)visit();return}
   const dx=k.x-b.x,d=Math.abs(dx),sees=b.f===k.f&&k.mode!=='sit'&&(Math.sign(dx)===b.dir&&d<SIGHT||d<130);
   if(sees&&!b.noticed){
     b.noticed=true;b.wait=2.1;b.moving=false;b.dir=Math.sign(dx)||b.dir;b.pose='';
@@ -726,9 +729,10 @@ function updPlay(dt){
     else say('sayB',pick(LINES.sec),2.2);
     k.mode='stun';k.st=2.3;k.dir=-b.dir;inp.goto=null;
   }
+  if(tr&&(!b.noticed||b.wait<=0)&&S.route[b.step]?.go!==tr.go){S.route=[tr];b.step=0;b.sub=0;b.wait=Math.min(b.wait,.4);b.pose=''}
   if(b.wait>0){b.wait-=dt;b.moving=false;return}
-  const st=S.route[b.step],sp=S.hungry||S.ch>1?250:200;
-  if(st&&st.f!==b.f){b.pose='';if(walk(b,DOOR,250,dt)){b.here=false;S.ride=3;toast(st.f===k.f?`Brad’s in the lift to the ${NAME[st.f]}. Look busy!`:`Brad’s in the lift to the ${NAME[st.f]}.`,2.6)}return}
+  const st=S.route[b.step],sp=tr?380:S.hungry||S.ch>1?250:200;
+  if(st&&st.f!==b.f){b.pose='';if(walk(b,DOOR,tr?380:250,dt)){b.here=false;S.ride=3;toast(st.f===k.f?`Brad’s in the lift to the ${NAME[st.f]}. Look busy!`:`Brad’s in the lift to the ${NAME[st.f]}.`,2.6)}return}
   if(!st){b.pose='';if(walk(b,DOOR,250,dt)){b.here=false;S.left=0;S.away=9+Math.random()*4-(S.ch===4?1.5:0)+(S.ch===5?4:0);S.warned=false}return}
   if(!b.sub){if(!walk(b,st.x,sp,dt))return;b.sub=1;b.dir=-1;
     if(st.go==='coffee'&&S.armed)return coffeeBoom();if(st.go==='snack'&&S.vend)return snackBoom();if(st.go==='print'&&S.big)return logoBoom();if(st.go==='pop'&&S.ready)return popBoom();if(st.go==='call'&&S.live)return callBoom();if(st.go==='photo')return photoBoom();
@@ -986,10 +990,10 @@ function drawMap(){
   const c=$('mc'),w=c.clientWidth,h=c.clientHeight;if(!w)return;if(c.width!==Math.round(w*dpr)||c.height!==Math.round(h*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}
   const keep=x2;x2=c.getContext('2d');x2.setTransform(dpr,0,0,dpr,0,0);x2.clearRect(0,0,w,h);
   const lx=84,rw=w-lx-3,N=floors(),rh=h/(N+1),X=x=>lx+x/W*rw,lo=base(),Y=f=>h-(f+.5)*rh,b=S.brad,k=S.kit,next=first()-lo;
-  // where is Brad: walking in a room, riding the lift, or pacing in the meeting
+  // where is Brad: walking in a room, riding the lift, or sitting in the meeting
   let bf=b.f-lo,bx=b.x,car=null;
   if(S.ride>0){bf=lerp(S.route[b.step].f-lo,b.f-lo,clamp(S.ride/3,0,1));car=1}
-  else if(!b.here){if(S.away<2.6){bf=lerp(next,N,clamp(S.away/2.6,0,1));car=1}else if(S.left<2.4&&S.visits){bf=lerp(b.f-lo,N,S.left/2.4);car=1}else{bf=N;bx=900+Math.sin(T*.9)*420}}
+  else if(!b.here){if(S.away<2.6){bf=lerp(next,N,clamp(S.away/2.6,0,1));car=1}else if(S.left<2.4&&S.visits){bf=lerp(b.f-lo,N,S.left/2.4);car=1}else{bf=N;const out=Math.max(S.visits?1-(S.left-2.4)/.9:0,1-(S.away-2.6)/.9);bx=lerp(900,DOOR,clamp(out,0,1))}}
   if(car)bx=DOOR;
   [...FL.slice(lo,lo+N),'Meeting'].forEach((n,f)=>{const y=Y(f),on=!car&&Math.round(bf)===f;R(lx,y-rh/2+2.5,rw,rh-5,f===N?'#E6E1EA':on?'#FFE1DD':'#EEF3F0',6,on?'#D92B20':'#B9B0C4',on?2.5:1.5);
     x2.fillStyle=on?'#B81F15':INK;x2.font='700 13px Poppins,sans-serif';x2.textAlign='left';x2.fillText(n,0,y+4.5)});
